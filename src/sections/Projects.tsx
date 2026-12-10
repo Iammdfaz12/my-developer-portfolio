@@ -1,5 +1,5 @@
 import { profile } from '../data/profile'
-import { pad, stagger } from '../lib/utils'
+import { stagger } from '../lib/utils'
 import { ProjectCover } from '../components/fx/ProjectCover'
 import { ActionLink } from '../components/ui/ActionLink'
 import { Panel } from '../components/ui/Panel'
@@ -20,7 +20,7 @@ export function Projects() {
           >
             <div
               aria-hidden="true"
-              className="relative block aspect-[2/1] overflow-hidden sm:aspect-[4/1] border border-[#222] bg-bg text-accent"
+              className="relative block aspect-[2/1] overflow-hidden sm:aspect-[5/2] md:aspect-[2/1] lg:aspect-[5/2] border border-[#222] bg-bg text-accent"
             >
               {p.cover ? (
                 <img
@@ -39,10 +39,10 @@ export function Projects() {
             </div>
 
             <div className="flex flex-col gap-4">
-              <div className="flex items-baseline justify-between gap-4">
+              <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
                 <h3 className="heading transition-colors group-hover:text-accent">{p.name}</h3>
                 <span className="shrink-0 text-accent uppercase">
-                  {pad(i + 1)} / {p.type}
+                  {p.builtAt} / {p.type}
                 </span>
               </div>
               <p className="label -mt-2 text-muted">{p.kind}</p>

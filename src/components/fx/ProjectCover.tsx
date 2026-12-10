@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import type { ProjectSketch } from '../../types/content'
 
 /*
@@ -9,6 +9,26 @@ import type { ProjectSketch } from '../../types/content'
 
 const W = 800
 const H = 200
+
+/*
+ * On wide cards the cover is 5:2. The sketches sit inside x 80–760, so that band (plus a margin)
+ * is shown with some grid above and below: large, without looking like a thin strip.
+ */
+const WIDE_VIEW = '66 -42 708 283'
+
+/*
+ * On narrow cards (phones, small tablets) the whole drawing is too small to read, so the cover
+ * turns 2:1 and frames one complete element of each sketch (never slicing through it):
+ * x, y, width, height of the framed area.
+ */
+const FOCUS: Record<ProjectSketch, string> = {
+  billing: '138 10 524 184', // the workshop dashboard window
+  agency: '108 10 584 184', // the marketing page window
+  booking: '204 4 436 196', // phone booking screen + web appointments
+  grc: '98 10 564 184', // the compliance dashboard window
+  vendor: '88 10 484 184', // the vendor table window
+  risk: '104 12 558 180', // heat map + risk register
+}
 
 // ---- shared building blocks -------------------------------------------------------------
 
@@ -361,12 +381,31 @@ const SKETCHES: Record<ProjectSketch, () => ReactNode> = {
   risk: Risk,
 }
 
+/** True when the cover box is closer to 2:1 than to 5:2 */
+function useNarrow<T extends Element>() {
+  const ref = useRef<T>(null)
+  const [narrow, setNarrow] = useState(false)
+  useEffect(() => {
+    const el = ref.current
+    if (!el || typeof ResizeObserver === 'undefined') return
+    const ro = new ResizeObserver(([e]) => {
+      const { width, height } = e.contentRect
+      if (height > 0) setNarrow(width / height < 2.25)
+    })
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [])
+  return [ref, narrow] as const
+}
+
 export function ProjectCover({ sketch }: { sketch: ProjectSketch }) {
   const Sketch = SKETCHES[sketch]
+  const [ref, narrow] = useNarrow<SVGSVGElement>()
   return (
     <svg
-      viewBox={`0 0 ${W} ${H}`}
-      preserveAspectRatio="xMidYMid slice"
+      ref={ref}
+      viewBox={narrow ? FOCUS[sketch] : WIDE_VIEW}
+      preserveAspectRatio="xMidYMid meet"
       aria-hidden="true"
       data-sketch={sketch}
       className="size-full bg-[radial-gradient(ellipse_at_center,#1a1f22,#080a0b_70%)]"
@@ -376,7 +415,7 @@ export function ProjectCover({ sketch }: { sketch: ProjectSketch }) {
           <path d="M16 0H0V16" fill="none" stroke="rgb(255 255 255 / 0.05)" />
         </pattern>
       </defs>
-      <rect width={W} height={H} fill={`url(#grid-${sketch})`} />
+      <rect x={-W} y={-H * 2} width={W * 3} height={H * 5} fill={`url(#grid-${sketch})`} />
       <g className="opacity-75 transition-opacity duration-300 group-hover:opacity-100">
         <Sketch />
       </g>

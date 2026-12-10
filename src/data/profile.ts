@@ -152,6 +152,7 @@ export const profile: Profile = {
   projects: [
     {
       name: 'PictaBills',
+      builtAt: 'Freelance',
       sketch: 'billing',
       type: 'SaaS',
       kind: 'Multi-tenant SaaS platform',
@@ -163,6 +164,7 @@ export const profile: Profile = {
     },
     {
       name: 'PictaAds',
+      builtAt: 'Freelance',
       sketch: 'agency',
       type: 'Web',
       kind: 'Agency marketing website',
@@ -174,6 +176,7 @@ export const profile: Profile = {
     },
     {
       name: 'The Caring Souls',
+      builtAt: 'Freelance',
       sketch: 'booking',
       type: 'Web + Mobile',
       kind: 'Healthcare booking platform',
@@ -186,6 +189,7 @@ export const profile: Profile = {
     },
     {
       name: 'Sastrum',
+      builtAt: 'SecurEyes',
       sketch: 'grc',
       type: 'GRC',
       kind: 'Integrated GRC platform',
@@ -197,6 +201,7 @@ export const profile: Profile = {
     },
     {
       name: 'TPTrac',
+      builtAt: 'SecurEyes',
       sketch: 'vendor',
       type: 'GRC',
       kind: 'Third-party risk management',
@@ -207,6 +212,7 @@ export const profile: Profile = {
     },
     {
       name: 'RiskTrac',
+      builtAt: 'SecurEyes',
       sketch: 'risk',
       type: 'GRC',
       kind: 'Risk management system',

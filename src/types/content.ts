@@ -51,7 +51,9 @@ export type ProjectSketch = 'billing' | 'agency' | 'booking' | 'grc' | 'vendor' 
 
 export interface Project {
   name: string
-  /** Short type beside the number, e.g. 'SaaS', 'Web + Mobile' (shown in capitals) */
+  /** Who it was built for, shown first in the card's tag, e.g. 'Freelance', 'SecurEyes' */
+  builtAt: string
+  /** Short type after the built-at tag, e.g. 'SaaS', 'Web + Mobile' (shown in capitals) */
   type: string
   /** One line under the name saying what it is, e.g. 'Multi-tenant SaaS platform' */
   kind: string

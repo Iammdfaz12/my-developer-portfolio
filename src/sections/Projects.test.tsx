@@ -11,6 +11,12 @@ describe('Project covers', () => {
     expect(shown).toEqual(profile.projects.filter((p) => !p.cover).map((p) => p.sketch))
   })
 
+  it('tags each card with who it was built for instead of a number', () => {
+    const { container } = render(<Projects />)
+    for (const p of profile.projects) expect(container.textContent).toContain(`${p.builtAt} / ${p.type}`)
+    expect(container.textContent).not.toMatch(/\b0\d \//)
+  })
+
   it('draws something for every sketch used', () => {
     for (const p of profile.projects) {
       const { container, unmount } = render(<ProjectCover sketch={p.sketch} />)
